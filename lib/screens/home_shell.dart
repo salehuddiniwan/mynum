@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../theme/brand.dart';
+import 'pond_screen.dart';
+import 'shop_screen.dart';
+import 'stats_screen.dart';
+import 'today_screen.dart';
 
-/// The 4 tabs and the bottom tab bar. For now each tab is a placeholder;
-/// Round 5 swaps in the real screens.
+/// The 4 tabs and the bottom tab bar that switches between them.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -21,33 +24,14 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       body: IndexedStack(
         index: _tab,
-        children: const [
-          _ComingSoon('Today'),
-          _ComingSoon('Pond'),
-          _ComingSoon('Shop'),
-          _ComingSoon('Stats'),
+        children: [
+          TodayScreen(onOpenPond: () => _go(1)),
+          PondScreen(onOpenShop: () => _go(2)),
+          const ShopScreen(),
+          const StatsScreen(),
         ],
       ),
       bottomNavigationBar: _NavBar(index: _tab, onTap: _go),
-    );
-  }
-}
-
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Center(
-        child: Text(
-          '$title\ncoming soon',
-          textAlign: TextAlign.center,
-          style: Brand.display(26, color: Brand.inkSoft),
-        ),
-      ),
     );
   }
 }
